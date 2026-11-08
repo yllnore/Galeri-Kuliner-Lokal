@@ -2,11 +2,11 @@
 
 > Sistem pencatatan hak cipta dan arsip digital kuliner tradisional Indonesia berbasis **AI Vision (Convolutional Neural Network)** dan **Blockchain Ethereum (ERC-721)** via **IPFS**.
 
-[![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-363636?logo=solidity&logoColor=white)](#smart-contract)
+[![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-363636?logo=solidity&logoColor=white)](#arsitektur-smart-contract)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](#model-ai--dataset)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](#frontend-web3)
-[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white)](#frontend-web3)
-[![Ethers](https://img.shields.io/badge/Ethers.js-v6-2535a0)](#frontend-web3)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](#panduan-menjalankan-aplikasi)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white)](#panduan-menjalankan-aplikasi)
+[![Ethers](https://img.shields.io/badge/Ethers.js-v6-2535a0)](#panduan-menjalankan-aplikasi)
 [![License](https://img.shields.io/badge/License-MIT-emerald)](#lisensi)
 
 ---
@@ -33,6 +33,35 @@
          ▼
  [ NFT Terverifikasi ] ──( Sepolia Testnet / Localhost 8545 )
 ```
+
+---
+
+## Antarmuka Aplikasi
+
+### 1. Dashboard Utama & Form Kurasi
+Antarmuka kurasi terintegrasi dengan deteksi status jaringan Web3, input Work ID unik, dan form lisensi hak cipta budaya.
+
+![Dashboard Utama](.github/assets/01_hero_overview.png)
+
+### 2. Klasifikasi AI Vision Real-Time
+Model CNN memproses foto hidangan (224×224 px) secara langsung, mendeteksi kelas kuliner (*Rendang, Pempek, Soto*), menghitung confidence score, dan mengekstraksi karakteristik visual khas hidangan.
+
+![Prediksi AI Aktif](.github/assets/02_ai_curation_active.png)
+
+### 3. Arsip & Koleksi NFT Terverifikasi
+Katalog hidangan yang telah tercatat di smart contract, dilengkapi penanda Token ID, kategori warna, sumber tradisi, serta dompet pemilik.
+
+![Galeri Koleksi NFT](.github/assets/03_gallery_grid.png)
+
+### 4. Detail Metadata & Bukti Kepemilikan On-Chain
+Inspeksi lengkap mencakup hash transaksi blockchain, URI metadata terdesentralisasi (`ipfs://`), narasi budaya resep, serta status lisensi kekayaan intelektual.
+
+![Detail NFT Modal](.github/assets/04_nft_detail_modal.png)
+
+### 5. Konfigurasi Smart Contract Dinamis
+Modal injeksi alamat smart contract yang fleksibel untuk pengujian lintas jaringan (*Hardhat Localhost* atau *Ethereum Sepolia Testnet*).
+
+![Konfigurasi Kontrak](.github/assets/05_contract_modal.png)
 
 ---
 
@@ -65,6 +94,10 @@ Model Convolutional Neural Network (CNN) dilatih khusus untuk mengenali hidangan
 | **Rendang** | 0.90 | 0.90 | 0.90 | 10 |
 | **Soto** | 0.77 | 1.00 | 0.87 | 10 |
 | **Akurasi Keseluruhan** | | | **0.87** | **30** |
+
+<p align="center">
+  <img src=".github/assets/confusion_matrix.png" alt="Confusion Matrix CNN" width="400" />
+</p>
 
 ---
 
@@ -145,4 +178,4 @@ Kontrak utama **`GaleriKuliner.sol`** mengimplementasikan:
 
 ## Lisensi
 
-Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Dokumentasi citra kuliner digunakan untuk keperluan riset, pelestarian budaya tradisi, dan edukasi non-komersial.
+Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Dokumentasi citra kuliner digunakan untuk kepentingan riset, pelestarian budaya tradisi, dan edukasi non-komersial.
