@@ -178,11 +178,11 @@ Kontrak utama **`GaleriKuliner.sol`** mengimplementasikan:
 
 ## Tim Pengembang (Kelompok 3)
 
-- Muhammad Reza Saputra
-- Anggi Prasetya Wati
-- Nabila Nurnaila
-- Gerin Rizky
-- Nur Asinta Noviyani
+- **Muhammad Reza Saputra** — Frontend & Web3 Integration Engineer (DApp & IPFS)
+- **Anggi Prasetya Wati** — AI Integration & Fitur Lanjutan (SVM & LLM)
+- **Nabila Nurnaila** — Documentation, Deployment & Quality Assurance Lead
+- **Gerin Rizky** — Lead AI & Dataset (Pengolahan Data & Model Utama)
+- **Nur Asinta Noviyani** — Smart Contract & Testing Engineer (Blockchain)
 
 ---
 
