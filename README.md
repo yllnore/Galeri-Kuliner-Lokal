@@ -176,6 +176,16 @@ Kontrak utama **`GaleriKuliner.sol`** mengimplementasikan:
 
 ---
 
+## Tim Pengembang (Kelompok 3)
+
+- Muhammad Reza Saputra
+- Anggi Prasetya Wati
+- Nabila Nurnaila
+- Gerin Rizky
+- Nur Asinta Noviyani
+
+---
+
 ## Lisensi
 
 Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Dokumentasi citra kuliner digunakan untuk kepentingan riset, pelestarian budaya tradisi, dan edukasi non-komersial.
