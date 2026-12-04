@@ -1,0 +1,20 @@
+MANIFEST DATASET KULINER NUSANTARA
+Kelompok: Kelompok 3 (D4 TIM 5A)
+Tema: P7 Galeri Kuliner Lokal
+Format Gambar: .jpg (RGB, 224x224 px setelah praproses)
+
+1. Distribusi Kelas & Partisi Dataset:
+   - Pempek : 50 train | 10 val | 10 test | Total: 70
+   - Rendang: 50 train | 10 val | 10 test | Total: 70
+   - Soto   : 50 train | 10 val | 10 test | Total: 70
+   - Total Keseluruhan: 210 citra
+
+2. Protokol Pembagian Data:
+   - Partisi train (150 citra / ~71.4%)
+   - Partisi validation (30 citra / ~14.3%)
+   - Partisi test independen (30 citra / ~14.3%, 10 per kelas)
+   - Pembagian dilakukan sebelum augmentasi untuk mencegah data leakage.
+
+3. Sumber Data & Lisensi:
+   - Sumber: Dokumentasi mandiri dan repositori citra publik terbuka untuk keperluan non-komersial dan edukasi.
+   - Prapemrosesan: Penghapusan duplikat otomatis (check_duplicates.py), resize 224x224 piksel, dan normalisasi warna (0.0 - 1.0).

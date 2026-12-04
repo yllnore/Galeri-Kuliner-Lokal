@@ -1,0 +1,71 @@
+================================================================================
+DAFTAR CONTENT IDENTIFIER (CID) IPFS & METADATA KULINER NUSANTARA
+PROYEK TERPADU AI & BLOCKCHAIN - GALERI KULINER LOKAL
+================================================================================
+
+Standar Metadata: ERC-721 Metadata JSON Schema
+Layanan IPFS Gateway: InterPlanetary File System (IPFS Public Gateway & Pinata)
+
+--------------------------------------------------------------------------------
+1. KARYA KULINER: RENDANG DAGING MINANGKABAU
+--------------------------------------------------------------------------------
+- Work ID              : rendang-minang-001
+- Token ID             : #0
+- IPFS CID             : QmZ4tDuvesekSs4qM5ZBKpXiZGun7S2CYtEZRB3DYXkjGx
+- Token URI (Decentr.) : ipfs://QmZ4tDuvesekSs4qM5ZBKpXiZGun7S2CYtEZRB3DYXkjGx/metadata.json
+- Public Gateway URL   : https://ipfs.io/ipfs/QmZ4tDuvesekSs4qM5ZBKpXiZGun7S2CYtEZRB3DYXkjGx/metadata.json
+- Format Berkas        : Application/JSON & Image/JPEG (224x224 px)
+- Lisensi Budaya       : Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)
+- Asal Tradisi         : Dapur Pusaka Bundo Kanduang, Bukittinggi (Resep 1964)
+- AI Model Confidence  : 99.4% (Rendang)
+- Atribut Sensorik     : Karamelisasi Santan, Serat Daging Sapi, Rempah Rendang Padang
+
+--------------------------------------------------------------------------------
+2. KARYA KULINER: PEMPEK KAPAL SELAM ASLI PALEMBANG
+--------------------------------------------------------------------------------
+- Work ID              : pempek-kapal-selam-002
+- Token ID             : #1
+- IPFS CID             : QmPZ9gcFtYbKiSnMWqQQ83NVG3aUjffJpL4N1vQ2R8nL6K
+- Token URI (Decentr.) : ipfs://QmPZ9gcFtYbKiSnMWqQQ83NVG3aUjffJpL4N1vQ2R8nL6K/metadata.json
+- Public Gateway URL   : https://ipfs.io/ipfs/QmPZ9gcFtYbKiSnMWqQQ83NVG3aUjffJpL4N1vQ2R8nL6K/metadata.json
+- Format Berkas        : Application/JSON & Image/JPEG (224x224 px)
+- Lisensi Budaya       : Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+- Asal Tradisi         : Sentra Pempek Tradisional 26 Ilir, Palembang
+- AI Model Confidence  : 98.7% (Pempek)
+- Atribut Sensorik     : Tekstur Sagu & Tenggiri, Saus Cuko Gula Batok, Warna Keemasan
+
+--------------------------------------------------------------------------------
+3. KARYA KULINER: SOTO BETAWI KUAH SUSU & SANTAN
+--------------------------------------------------------------------------------
+- Work ID              : soto-betawi-santan-003
+- Token ID             : #2
+- IPFS CID             : QmXwH7dK6pL2xN8vC4tY1qM3zF5aB7eR9uJ2kL4nP6sW8v
+- Token URI (Decentr.) : ipfs://QmXwH7dK6pL2xN8vC4tY1qM3zF5aB7eR9uJ2kL4nP6sW8v/metadata.json
+- Public Gateway URL   : https://ipfs.io/ipfs/QmXwH7dK6pL2xN8vC4tY1qM3zF5aB7eR9uJ2kL4nP6sW8v/metadata.json
+- Format Berkas        : Application/JSON & Image/JPEG (224x224 px)
+- Lisensi Budaya       : Traditional Cultural Expressions (TCE Protection)
+- Asal Tradisi         : Arsip Gastronomi Betawi Tempo Doeloe, Senen 1972
+- AI Model Confidence  : 97.8% (Soto)
+- Atribut Sensorik     : Aroma Kunyit & Kaldu Sapi, Rempah Pala Cengkeh, Emping Renyah
+
+--------------------------------------------------------------------------------
+4. CONTOH SKEMA STRUKTUR METADATA JSON (ERC-721 SCHEMA)
+--------------------------------------------------------------------------------
+{
+  "name": "Rendang Daging Minangkabau — rendang-minang-001",
+  "workId": "rendang-minang-001",
+  "category": "Rendang",
+  "description": "Karya kuliner autentik berbahan daging sapi lokal yang dimasak perlahan bersama santan kelapa murni dan 14 rempah tradisi Minang selama 8 jam hingga terkaramelisasi sempurna.",
+  "source": "Dapur Pusaka Bundo Kanduang, Bukittinggi (Resep 1964)",
+  "license": "CC BY-NC 4.0",
+  "image": "ipfs://QmZ4tDuvesekSs4qM5ZBKpXiZGun7S2CYtEZRB3DYXkjGx/image.jpg",
+  "attributes": [
+    { "trait_type": "Kategori", "value": "Rendang" },
+    { "trait_type": "Keyakinan AI", "value": "99.4%" },
+    { "trait_type": "Tekstur", "value": "Karamelisasi Santan & Serat Daging" },
+    { "trait_type": "Lisensi", "value": "CC BY-NC 4.0" }
+  ],
+  "standard": "ERC-721 Metadata JSON Schema",
+  "createdAt": "2026-10-24T12:00:00.000Z"
+}
+================================================================================

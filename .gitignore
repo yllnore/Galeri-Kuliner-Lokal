@@ -31,3 +31,16 @@ coverage.json
 
 # Snapshot cheatcodes output
 snapshots/
+
+# Private reports (contains student NIMs)
+06_Laporan/
+
+# Python virtual environment & bytecode cache
+venv/
+__pycache__/
+*.py[cod]
+
+# Explicit frontend & blockchain build/cache paths
+frontend/dist/
+03_Source/blockchain/cache/
+03_Source/blockchain/artifacts/
