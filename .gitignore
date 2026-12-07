@@ -35,6 +35,10 @@ snapshots/
 # Private reports (contains student NIMs)
 06_Laporan/
 
+# Dataset images (not publicly redistributed without verified per-image licenses)
+02_Data_dan_Aset/dataset_kuliner/
+02_Data_dan_Aset/mentahan_kotor/
+
 # Python virtual environment & bytecode cache
 venv/
 __pycache__/
