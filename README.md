@@ -1,6 +1,6 @@
 # Galeri Kuliner Nusantara
 
-> Sistem pencatatan hak cipta dan arsip digital kuliner tradisional Indonesia berbasis **AI Vision (Convolutional Neural Network)** dan **Blockchain Ethereum (ERC-721)** via **IPFS**.
+> Prototipe pencatatan asal-usul digital (*provenance*) dan arsip kuliner tradisional Indonesia berbasis **AI Vision (MobileNetV2 CNN)** dan **Blockchain Ethereum (ERC-721)** dengan **simulasi IPFS**.
 
 [![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-363636?logo=solidity&logoColor=white)](#arsitektur-smart-contract)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](#model-ai--dataset)
@@ -13,25 +13,30 @@
 
 ## Gambaran Umum
 
-**Galeri Kuliner Nusantara** mengintegrasikan klasifikasi citra berbasis *Deep Learning* dengan sertifikasi kepemilikan terdesentralisasi. Sistem ini memvalidasi visual dokumentasi kuliner lokal (*Rendang, Pempek, Soto*) secara otomatis sebelum dicatatkan ke blockchain dengan metadata permanen di IPFS.
+**Galeri Kuliner Nusantara** mengintegrasikan klasifikasi citra berbasis *Deep Learning* (MobileNetV2) dengan alur kurasi manusia dan pencatatan asal-usul digital (*provenance*) berbasis token ERC-721. Sistem ini memberi saran kategori kuliner lokal (*Rendang, Pempek, Soto*) sebelum kurator mencatat metadata hidangan ke *smart contract*.
+
+> **Catatan Ruang Lingkup Prototipe:**
+> - Token **ERC-721** berfungsi sebagai bukti registrasi asal-usul digital pada jaringan uji (*Hardhat Localhost* / *Sepolia Testnet*), **bukan** bukti hukum hak cipta.
+> - Pengemasan metadata **IPFS** (`ipfs://Qm.../metadata.json`) berjalan dalam **mode simulasi lokal** (tanpa *live pinning* ke jaringan IPFS publik).
+> - Dataset 210 citra kuliner dan dokumen internal pengujian tidak dipublikasikan di repositori publik ini.
 
 ```
   [ Foto Kuliner ]
          │
          ▼
-[ AI Vision Engine ]  ──( Kategori, Akurasi, Karakteristik Rasa/Tekstur )
+[ AI Vision Engine ]  ──( Saran Kategori, Confidence Score, Atribut Rempah/Tekstur )
          │
          ▼
- [ Kurasi & Review ]  ──( Metadata Hak Cipta, Work ID & Lisensi Adat )
+ [ Kurasi & Review ]  ──( Metadata Asal-Usul, Work ID & Lisensi Budaya )
          │
          ▼
-  [ Mock IPFS CID ]   ──( Qm.../metadata.json )
+[ Simulasi IPFS CID ] ──( Qm.../metadata.json, mode simulasi lokal )
          │
          ▼
 [ GaleriKuliner.sol ] ──( mintDish() / ERC-721 URIStorage )
          │
          ▼
- [ NFT Terverifikasi ] ──( Sepolia Testnet / Localhost 8545 )
+  [ Token ERC-721 ]   ──( Hardhat Localhost 8545 / Sepolia Testnet )
 ```
 
 ---
@@ -39,45 +44,51 @@
 ## Antarmuka Aplikasi
 
 ### 1. Dashboard Utama & Form Kurasi
-Antarmuka kurasi terintegrasi dengan deteksi status jaringan Web3, input Work ID unik, dan form lisensi hak cipta budaya.
+Antarmuka kurasi terintegrasi dengan deteksi status jaringan Web3, input Work ID unik, dan form metadata asal-usul serta lisensi budaya.
 
 ![Dashboard Utama](.github/assets/01_hero_overview.png)
 
 ### 2. Klasifikasi AI Vision Real-Time
-Model CNN memproses foto hidangan (224×224 px) secara langsung, mendeteksi kelas kuliner (*Rendang, Pempek, Soto*), menghitung confidence score, dan mengekstraksi karakteristik visual khas hidangan.
+Model MobileNetV2 memproses foto hidangan (224×224 px) secara langsung, memberikan saran kelas kuliner (*Rendang, Pempek, Soto*) beserta *confidence score* dan ringkasan atribut rempah/tekstur untuk ditinjau kurator.
 
 ![Prediksi AI Aktif](.github/assets/02_ai_curation_active.png)
 
-### 3. Arsip & Koleksi NFT Terverifikasi
-Katalog hidangan yang telah tercatat di smart contract, dilengkapi penanda Token ID, kategori warna, sumber tradisi, serta dompet pemilik.
+### 3. Arsip & Koleksi Registrasi ERC-721
+Katalog hidangan yang telah tercatat di *smart contract*, dilengkapi penanda Token ID, kategori, sumber tradisi, serta alamat dompet pendaftar.
 
 ![Galeri Koleksi NFT](.github/assets/03_gallery_grid.png)
 
-### 4. Detail Metadata & Bukti Kepemilikan On-Chain
-Inspeksi lengkap mencakup hash transaksi blockchain, URI metadata terdesentralisasi (`ipfs://`), narasi budaya resep, serta status lisensi kekayaan intelektual.
+### 4. Detail Metadata & Bukti Registrasi On-Chain
+Inspeksi lengkap mencakup hash transaksi blockchain, URI metadata simulasi IPFS (`ipfs://`), narasi budaya resep, serta label lisensi budaya.
 
 ![Detail NFT Modal](.github/assets/04_nft_detail_modal.png)
 
 ### 5. Konfigurasi Smart Contract Dinamis
-Modal injeksi alamat smart contract yang fleksibel untuk pengujian lintas jaringan (*Hardhat Localhost* atau *Ethereum Sepolia Testnet*).
+Modal injeksi alamat *smart contract* yang fleksibel untuk pengujian lintas jaringan (*Hardhat Localhost* atau *Ethereum Sepolia Testnet*).
 
 ![Konfigurasi Kontrak](.github/assets/05_contract_modal.png)
+
+### Kredit Foto Contoh Antarmuka
+Tiga foto hidangan contoh pada pratinjau antarmuka (`frontend/public/samples/`) bersumber dari Wikimedia Commons (rincian lengkap di [`frontend/public/samples/ATTRIBUTIONS.md`](frontend/public/samples/ATTRIBUTIONS.md)):
+- **Rendang**: [`Rendang daging sapi asli Padang.JPG`](https://commons.wikimedia.org/wiki/File:Rendang_daging_sapi_asli_Padang.JPG) oleh **Midori** ([CC BY 3.0 Unported](https://creativecommons.org/licenses/by/3.0/)).
+- **Pempek**: [`Pempek campur.JPG`](https://commons.wikimedia.org/wiki/File:Pempek_campur.JPG) oleh **Midori** ([CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/)).
+- **Soto**: [`Sotoayam.jpg`](https://commons.wikimedia.org/wiki/File:Sotoayam.jpg) oleh **Andreanrama** ([CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 ---
 
 ## Fitur Utama
 
-- **Klasifikasi Visual Otomatis (CNN)**: Model neural network mendeteksi hidangan nusantara dengan tingkat akurasi pengujian **87%** pada dataset independen.
-- **Pencatatan Hak Cipta Permanen (ERC-721)**: Kontrak `GaleriKuliner.sol` menjamin *Work ID* unik dan tidak dapat diduplikasi (*anti-double minting*).
+- **Klasifikasi Visual Otomatis (MobileNetV2 CNN)**: Mencapai akurasi sementara **86,7%** (`0.87`) dan **macro-F1 0,86** (`0.864`) pada 30 citra uji, melampaui *baseline* SVM (kernel RBF) dengan akurasi **66,7%** dan **macro-F1 0,65** (`0.649`).
+- **Pencatatan Asal-Usul Digital (ERC-721)**: Kontrak `GaleriKuliner.sol` menjamin *Work ID* unik dan tidak dapat diduplikasi (*anti-double minting*) sebagai bukti registrasi digital, bukan sertifikat hak cipta hukum.
 - **Kontrol Hak Akses Berjenjang (AccessControl)**: Memisahkan peran `DEFAULT_ADMIN_ROLE` (pengelola) dan `CURATOR_ROLE` (kurator/verifikator).
-- **Penyimpanan Metadata Terdesentralisasi (IPFS)**: Payload metadata mengikuti standar *ERC-721 Metadata JSON Schema*.
+- **Simulasi Metadata ERC-721 (IPFS Lokal)**: Payload metadata mengikuti standar *ERC-721 Metadata JSON Schema*, dengan pembuatan URI `ipfs://` secara simulasi lokal tanpa *live pinning*.
 - **Web3 Interface Modern**: Antarmuka interaktif berbasis React 19, Tailwind CSS, dan Ethers.js v6 dengan *transaction state machine* lengkap (*IDLE → PREPARING → WAITING_APPROVAL → MINING → SUCCESS*).
 
 ---
 
 ## Model AI & Dataset
 
-Model Convolutional Neural Network (CNN) dilatih khusus untuk mengenali hidangan warisan nusantara dengan partisi data yang bersih untuk mencegah *data leakage*.
+Model **MobileNetV2** (*transfer learning* CNN) dievaluasi bersama *baseline* **SVM (RBF)** pada 210 citra kuliner (3 kelas). Audit pascapelatihan mendeteksi adanya beberapa pasangan citra hampir duplikat (*near-duplicate*) lintas partisi yang tidak tersaring oleh pengecekan duplikat eksak, sehingga seluruh metrik evaluasi di bawah dilaporkan sebagai hasil sementara (*provisional*). Dataset 210 citra tidak dipublikasikan di repositori ini.
 
 ### Distribusi Dataset (210 Citra)
 | Kategori Kuliner | Train | Validation | Test | Total |
@@ -87,16 +98,21 @@ Model Convolutional Neural Network (CNN) dilatih khusus untuk mengenali hidangan
 | **Soto** | 50 | 10 | 10 | **70** |
 | **Total** | **150** | **30** | **30** | **210** |
 
-### Evaluasi Klasifikasi (Data Uji Independen)
-| Kelas | Precision | Recall | F1-Score | Support |
+### Evaluasi Klasifikasi Sementara (30 Citra Uji - MobileNetV2 vs. Baseline SVM)
+| Model / Kelas | Precision | Recall | F1-Score | Support |
 | :--- | :---: | :---: | :---: | :---: |
-| **Pempek** | 1.00 | 0.70 | 0.82 | 10 |
-| **Rendang** | 0.90 | 0.90 | 0.90 | 10 |
-| **Soto** | 0.77 | 1.00 | 0.87 | 10 |
-| **Akurasi Keseluruhan** | | | **0.87** | **30** |
+| **MobileNetV2 - Pempek** | 1.00 | 0.70 | 0.82 | 10 |
+| **MobileNetV2 - Rendang** | 0.90 | 0.90 | 0.90 | 10 |
+| **MobileNetV2 - Soto** | 0.77 | 1.00 | 0.87 | 10 |
+| **MobileNetV2 - Macro Avg** | **0.89** | **0.87** | **0.86** | **30** |
+| **MobileNetV2 - Accuracy** | | | **0.87** | **30** |
+| **Baseline SVM (RBF) - Macro Avg** | **0.68** | **0.67** | **0.65** | **30** |
+| **Baseline SVM (RBF) - Accuracy** | | | **0.67** | **30** |
+
+*Catatan: Nilai macro-F1 persis sebelum pembulatan adalah `0.864` (MobileNetV2) dan `0.649` (SVM).*
 
 <p align="center">
-  <img src=".github/assets/confusion_matrix.png" alt="Confusion Matrix CNN" width="400" />
+  <img src=".github/assets/confusion_matrix.png" alt="Confusion Matrix MobileNetV2" width="400" />
 </p>
 
 ---
@@ -106,16 +122,16 @@ Model Convolutional Neural Network (CNN) dilatih khusus untuk mengenali hidangan
 ```
 .
 ├── 02_Data_dan_Aset/
-│   └── dataset_kuliner/            # Dataset terpartisi (train, val, test)
+│   └── manifest_sumber_izin.txt    # Manifest pembagian & lisensi (dataset 210 citra tidak dipublikasikan)
 ├── 03_Source/
-│   ├── ai_model/                   # Script pelatihan dan evaluasi model CNN & SVM
+│   ├── ai_model/                   # Script pelatihan dan evaluasi model MobileNetV2 & SVM
 │   ├── blockchain/
 │   │   ├── contracts/              # GaleriKuliner.sol (ERC-721 + AccessControl)
 │   │   └── test/                   # Unit test smart contract (Chai/Mocha)
-│   └── program/                    # Script praproses dataset (deduplikasi, resize)
+│   └── program/                    # Script praproses dataset (deduplikasi eksak, resize)
 ├── 04_Portofolio_Al_dan_Blockchain/
 │   └── models/                     # Bobot model terlatih (kuliner_cnn_model.h5)
-├── 05_Test_dan_Deployment/          # Metrik evaluasi & laporan pengujian
+├── 05_Test_dan_Deployment/         # Metrik evaluasi & log pengujian teknis
 ├── frontend/                       # Antarmuka Web3 React 19 + Tailwind CSS + Ethers.js
 ├── app.py                          # Backend server Flask untuk endpoint prediksi AI
 ├── requirements.txt                # Dependensi Python
@@ -169,23 +185,23 @@ npx hardhat test
 ## Arsitektur Smart Contract
 
 Kontrak utama **`GaleriKuliner.sol`** mengimplementasikan:
-- `ERC721`: Standar token non-fungible untuk merepresentasikan hak cipta karya unik.
-- `ERC721URIStorage`: Pengikatan URI metadata terdesentralisasi (IPFS) ke setiap Token ID.
+- `ERC721`: Standar token non-fungible untuk merepresentasikan catatan asal-usul karya kuliner unik.
+- `ERC721URIStorage`: Pengikatan URI metadata simulasi IPFS ke setiap Token ID.
 - `AccessControl`: Batasan hak eksekusi pencetakan token (`mintDish`) hanya untuk akun kurator terverifikasi (`CURATOR_ROLE`).
-- `WorkID Uniqueness`: Pemetaan on-chain untuk mencegah pencetakan ulang karya yang sama (*anti-duplikasi*).
+- `WorkID Uniqueness`: Pemetaan *on-chain* untuk mencegah pencetakan ulang karya yang sama (*anti-duplikasi*).
 
 ---
 
 ## Tim Pengembang (Kelompok 3)
 
-- **Muhammad Reza Saputra** — Frontend & Web3 Integration Engineer (DApp & IPFS)
-- **Anggi Prasetya Wati** — AI Integration & Fitur Lanjutan (SVM & LLM)
-- **Nabila Nurnaila** — Documentation, Deployment & Quality Assurance Lead
-- **Gerin Rizky** — Lead AI & Dataset (Pengolahan Data & Model Utama)
-- **Nur Asinta Noviyani** — Smart Contract & Testing Engineer (Blockchain)
+- **Muhammad Reza Saputra** - Frontend & Web3 Integration Engineer (DApp & Simulasi IPFS)
+- **Anggi Prasetya Wati** - AI Integration & Evaluasi Model (Baseline SVM & Analisis Metrik)
+- **Nabila Nurnaila** - Documentation, Deployment & Quality Assurance Lead
+- **Gerin Rizky** - Lead AI & Dataset (Pengolahan Data & Model Utama MobileNetV2)
+- **Nur Asinta Noviyani** - Smart Contract & Testing Engineer (Blockchain)
 
 ---
 
 ## Lisensi
 
-Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Dokumentasi citra kuliner digunakan untuk kepentingan riset, pelestarian budaya tradisi, dan edukasi non-komersial.
+Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Foto contoh antarmuka di `frontend/public/samples/` mengikuti lisensi Creative Commons masing-masing pencipta di Wikimedia Commons.

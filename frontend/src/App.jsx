@@ -685,7 +685,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-500 font-normal">
-                Pencatatan Hak Cipta & Kurasi Cerdas Kuliner Tradisional Indonesia
+                Pencatatan Asal-Usul Digital & Kurasi Kuliner Tradisional Indonesia
               </p>
             </div>
           </div>
@@ -827,7 +827,7 @@ export default function App() {
                 Kurasi Cerdas & Pencatatan NFT
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
-                Unggah foto kuliner lokal, klasifikasikan dengan AI Vision, dan cetak bukti kepemilikan abadi di blockchain.
+                Unggah foto kuliner lokal, tinjau saran kategori AI, dan catat bukti registrasi asal-usul (ERC-721) di blockchain.
               </p>
             </div>
 
@@ -1001,9 +1001,9 @@ export default function App() {
             <div className="lg:col-span-7 bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Metadata & Hak Cipta Hidangan</h3>
+                  <h3 className="text-base font-bold text-slate-900">Metadata & Registrasi Asal-Usul Hidangan</h3>
                   <p className="text-xs text-slate-500">
-                    Informasi ini akan dienkapsulasi menjadi metadata standar ERC-721 dan diunggah ke IPFS.
+                    Informasi ini dikemas menjadi metadata standar ERC-721 (mode simulasi IPFS pada prototipe lokal).
                   </p>
                 </div>
                 {(workId || story || source || license) && (
@@ -1086,7 +1086,7 @@ export default function App() {
                 {/* License Select */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Lisensi Hak Kekayaan Intelektual (License)
+                    Tag Lisensi Dokumentasi (License)
                   </label>
                   <select
                     value={license}
@@ -1158,7 +1158,7 @@ export default function App() {
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-slate-500">
-                Koleksi karya hidangan nusantara yang telah tercatat dan memiliki sertifikat kepemilikan di blockchain.
+                Koleksi dokumentasi hidangan nusantara yang telah tercatat sebagai entri registrasi asal-usul (ERC-721) di blockchain.
               </p>
             </div>
 
@@ -1333,7 +1333,7 @@ export default function App() {
 
               {/* Status Header Title */}
               <h3 className="text-lg font-bold text-slate-900">
-                {txState === "PREPARING" && "Mengunggah ke IPFS..."}
+                {txState === "PREPARING" && "Menyiapkan Metadata (Simulasi IPFS)..."}
                 {txState === "WAITING_APPROVAL" && "Waiting for Wallet Approval"}
                 {txState === "MINING" && "Transaction Sent (Mining)"}
                 {txState === "SUCCESS" && "Minting Berhasil!"}
@@ -1341,10 +1341,10 @@ export default function App() {
               </h3>
 
               <p className="text-xs text-slate-500 mt-1">
-                {txState === "PREPARING" && "Memproses metadata hidangan dan menghasilkan token URI terdesentralisasi."}
+                {txState === "PREPARING" && "Memproses metadata hidangan dan menghasilkan URI simulasi IPFS secara lokal."}
                 {txState === "WAITING_APPROVAL" && "Harap setujui permintaan transaksi pada jendela dompet MetaMask Anda."}
                 {txState === "MINING" && "Transaksi telah dikirim ke jaringan Ethereum dan sedang menunggu konfirmasi blok."}
-                {txState === "SUCCESS" && "Hak cipta karya kuliner telah sukses dicetak menjadi NFT di smart contract."}
+                {txState === "SUCCESS" && "Entri registrasi asal-usul kuliner telah berhasil dicatat sebagai token ERC-721 di smart contract."}
                 {txState === "FAILED" && "Proses minting tidak dapat diselesaikan."}
               </p>
             </div>
@@ -1493,14 +1493,14 @@ export default function App() {
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="font-semibold text-slate-500 block mb-0.5">Pemilik Hak Cipta:</span>
+                    <span className="font-semibold text-slate-500 block mb-0.5">Alamat Pendaftar / Pemilik Token:</span>
                     <span className="font-mono text-slate-800 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 inline-block break-all">
                       {activeItemDetail.owner}
                     </span>
                   </div>
 
                   <div>
-                    <span className="font-semibold text-slate-500 block mb-0.5">Lisensi IP:</span>
+                    <span className="font-semibold text-slate-500 block mb-0.5">Tag Lisensi:</span>
                     <span className="text-slate-800 font-medium">{activeItemDetail.license}</span>
                   </div>
 
@@ -1525,7 +1525,7 @@ export default function App() {
             {/* IPFS & Blockchain Proof Box */}
             <div className="p-4 bg-amber-50/50 rounded-2xl border border-amber-200/80 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-700">Token URI (IPFS):</span>
+                <span className="font-semibold text-slate-700">Token URI (Simulasi IPFS):</span>
                 <span className="font-mono text-amber-900 truncate max-w-[280px]">
                   {activeItemDetail.uri}
                 </span>
@@ -1627,6 +1627,9 @@ export default function App() {
       <footer className="mt-24 pt-8 border-t border-slate-200/80 text-center text-xs text-slate-400">
         <p className="font-medium text-slate-600 mb-1">
           Galeri Kuliner Nusantara © 2026 — Web3 Cultural Heritage Registry
+        </p>
+        <p className="text-[11px] text-slate-400">
+          Foto contoh: Wikimedia Commons (Midori CC BY 3.0 / CC BY-SA 3.0; Andreanrama CC BY-SA 4.0) · Token ERC-721 adalah bukti registrasi asal-usul digital, bukan bukti hukum hak cipta.
         </p>
       </footer>
     </div>

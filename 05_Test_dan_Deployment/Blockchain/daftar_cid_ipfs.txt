@@ -4,7 +4,7 @@ PROYEK TERPADU AI & BLOCKCHAIN - GALERI KULINER LOKAL
 ================================================================================
 
 Standar Metadata: ERC-721 Metadata JSON Schema
-Layanan IPFS Gateway: InterPlanetary File System (IPFS Public Gateway & Pinata)
+Status IPFS     : SIMULASI LOKAL (CID dan URL gateway di bawah ini merupakan contoh/simulasi format metadata pada prototipe lokal, tanpa live pinning ke Pinata atau jaringan IPFS publik)
 
 --------------------------------------------------------------------------------
 1. KARYA KULINER: RENDANG DAGING MINANGKABAU

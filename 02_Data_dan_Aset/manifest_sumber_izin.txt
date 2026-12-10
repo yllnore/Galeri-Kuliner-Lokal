@@ -13,8 +13,9 @@ Format Gambar: .jpg (RGB, 224x224 px setelah praproses)
    - Partisi train (150 citra / ~71.4%)
    - Partisi validation (30 citra / ~14.3%)
    - Partisi test independen (30 citra / ~14.3%, 10 per kelas)
-   - Pembagian dilakukan sebelum augmentasi untuk mencegah data leakage.
+   - Pembagian dilakukan sebelum augmentasi.
+   - Catatan audit pascapelatihan: ditemukan beberapa pasangan citra hampir duplikat (near-duplicate) lintas partisi yang tidak tersaring oleh pengecekan duplikat eksak (check_duplicates.py), sehingga hasil evaluasi pada partisi uji dilaporkan sebagai hasil sementara (provisional).
 
 3. Sumber Data & Lisensi:
-   - Sumber: Dokumentasi mandiri dan repositori citra publik terbuka untuk keperluan non-komersial dan edukasi.
-   - Prapemrosesan: Penghapusan duplikat otomatis (check_duplicates.py), resize 224x224 piksel, dan normalisasi warna (0.0 - 1.0).
+   - Sumber: Dokumentasi mandiri dan repositori citra publik terbuka untuk keperluan riset dan edukasi non-komersial. Dataset 210 citra tidak dipublikasikan di repositori GitHub publik.
+   - Prapemrosesan: Penghapusan duplikat eksak (check_duplicates.py), resize 224x224 piksel, dan normalisasi warna (0.0 - 1.0).
