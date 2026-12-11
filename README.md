@@ -78,7 +78,7 @@ Tiga foto hidangan contoh pada pratinjau antarmuka (`frontend/public/samples/`) 
 
 ## Fitur Utama
 
-- **Klasifikasi Visual Otomatis (MobileNetV2 CNN)**: Mencapai akurasi sementara **86,7%** (`0.87`) dan **macro-F1 0,86** (`0.864`) pada 30 citra uji, melampaui *baseline* SVM (kernel RBF) dengan akurasi **66,7%** dan **macro-F1 0,65** (`0.649`).
+- **Klasifikasi Visual Otomatis (MobileNetV2 CNN)**: Mencapai akurasi sementara **86,7%** (`0.87`) dan **macro-F1 0,86** (`0.864`) pada 30 citra uji, melampaui *baseline* **linear SVM** dengan akurasi **66,7%** (`0.67`) dan **macro-F1 0,65** (`0.649`).
 - **Pencatatan Asal-Usul Digital (ERC-721)**: Kontrak `GaleriKuliner.sol` menjamin *Work ID* unik dan tidak dapat diduplikasi (*anti-double minting*) sebagai bukti registrasi digital, bukan sertifikat hak cipta hukum.
 - **Kontrol Hak Akses Berjenjang (AccessControl)**: Memisahkan peran `DEFAULT_ADMIN_ROLE` (pengelola) dan `CURATOR_ROLE` (kurator/verifikator).
 - **Simulasi Metadata ERC-721 (IPFS Lokal)**: Payload metadata mengikuti standar *ERC-721 Metadata JSON Schema*, dengan pembuatan URI `ipfs://` secara simulasi lokal tanpa *live pinning*.
@@ -88,7 +88,7 @@ Tiga foto hidangan contoh pada pratinjau antarmuka (`frontend/public/samples/`) 
 
 ## Model AI & Dataset
 
-Model **MobileNetV2** (*transfer learning* CNN) dievaluasi bersama *baseline* **SVM (RBF)** pada 210 citra kuliner (3 kelas). Audit pascapelatihan mendeteksi adanya beberapa pasangan citra hampir duplikat (*near-duplicate*) lintas partisi yang tidak tersaring oleh pengecekan duplikat eksak, sehingga seluruh metrik evaluasi di bawah dilaporkan sebagai hasil sementara (*provisional*). Dataset 210 citra tidak dipublikasikan di repositori ini.
+Model **MobileNetV2** (*transfer learning* CNN) dievaluasi bersama *baseline* **linear SVM** pada 210 citra kuliner (3 kelas). Audit pascapelatihan mendeteksi adanya beberapa pasangan citra hampir duplikat (*near-duplicate*) lintas partisi yang tidak tersaring oleh pengecekan duplikat eksak, sehingga seluruh metrik evaluasi di bawah dilaporkan sebagai hasil sementara (*provisional*). Dataset 210 citra tidak dipublikasikan di repositori ini.
 
 ### Distribusi Dataset (210 Citra)
 | Kategori Kuliner | Train | Validation | Test | Total |
@@ -98,7 +98,7 @@ Model **MobileNetV2** (*transfer learning* CNN) dievaluasi bersama *baseline* **
 | **Soto** | 50 | 10 | 10 | **70** |
 | **Total** | **150** | **30** | **30** | **210** |
 
-### Evaluasi Klasifikasi Sementara (30 Citra Uji - MobileNetV2 vs. Baseline SVM)
+### Evaluasi Klasifikasi Sementara (30 Citra Uji - MobileNetV2 vs. Baseline Linear SVM)
 | Model / Kelas | Precision | Recall | F1-Score | Support |
 | :--- | :---: | :---: | :---: | :---: |
 | **MobileNetV2 - Pempek** | 1.00 | 0.70 | 0.82 | 10 |
@@ -106,8 +106,8 @@ Model **MobileNetV2** (*transfer learning* CNN) dievaluasi bersama *baseline* **
 | **MobileNetV2 - Soto** | 0.77 | 1.00 | 0.87 | 10 |
 | **MobileNetV2 - Macro Avg** | **0.89** | **0.87** | **0.86** | **30** |
 | **MobileNetV2 - Accuracy** | | | **0.87** | **30** |
-| **Baseline SVM (RBF) - Macro Avg** | **0.68** | **0.67** | **0.65** | **30** |
-| **Baseline SVM (RBF) - Accuracy** | | | **0.67** | **30** |
+| **Baseline Linear SVM - Macro Avg** | **0.68** | **0.67** | **0.65** | **30** |
+| **Baseline Linear SVM - Accuracy** | | | **0.67** | **30** |
 
 *Catatan: Nilai macro-F1 persis sebelum pembulatan adalah `0.864` (MobileNetV2) dan `0.649` (SVM).*
 
@@ -198,7 +198,7 @@ Kontrak utama **`GaleriKuliner.sol`** mengimplementasikan:
 - **Anggi Prasetya Wati** - AI Integration & Evaluasi Model (Baseline SVM & Analisis Metrik)
 - **Nabila Nurnaila** - Documentation, Deployment & Quality Assurance Lead
 - **Gerin Rizky** - Lead AI & Dataset (Pengolahan Data & Model Utama MobileNetV2)
-- **Nur Asinta Noviyani** - Smart Contract & Testing Engineer (Blockchain)
+- **Nur Asinta Noviyani** - Ketua Tim, Smart Contract & Testing Engineer (Blockchain)
 
 ---
 
